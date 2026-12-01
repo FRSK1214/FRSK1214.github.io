@@ -768,6 +768,252 @@
       margin: 0;
     }
 
+    .tetris-panel {
+      max-width: 900px;
+    }
+
+    .tetris-heading {
+      align-items: end;
+      display: flex;
+      gap: 2rem;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .tetris-heading h1 {
+      font: 400 clamp(2.8rem, 6vw, 5rem)/.95 var(--serif);
+      letter-spacing: -.055em;
+      margin: 0;
+    }
+
+    .tetris-heading h1 span {
+      color: var(--gold);
+    }
+
+    .tetris-heading p {
+      color: var(--muted);
+      margin: 0 0 .2rem;
+      max-width: 320px;
+    }
+
+    .tetris-stage {
+      align-items: stretch;
+      display: grid;
+      gap: 1.3rem;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, .45fr);
+    }
+
+    .tetris-frame {
+      background: #0a0c0c;
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .28);
+      margin: 0 auto;
+      max-width: min(430px, calc((100vh - 240px) / 2));
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    #tetris-board {
+      display: block;
+      height: auto;
+      touch-action: none;
+      width: 100%;
+    }
+
+    .tetris-overlay {
+      align-items: center;
+      backdrop-filter: blur(3px);
+      background: rgba(10, 12, 12, .62);
+      display: flex;
+      inset: 0;
+      justify-content: center;
+      position: absolute;
+      transition: opacity .3s ease;
+    }
+
+    .tetris-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tetris-start {
+      background: var(--gold);
+      border: 0;
+      border-radius: .75rem;
+      color: #21211c;
+      cursor: pointer;
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: .85rem 2.2rem;
+      text-transform: uppercase;
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .tetris-start:hover {
+      background: #e8d5a5;
+      transform: translateY(-2px);
+    }
+
+    .tetris-side {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+
+    .tetris-stat {
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      display: flex;
+      justify-content: space-between;
+      padding: .7rem 1rem;
+    }
+
+    .tetris-stat span {
+      color: var(--muted);
+      font-size: .68rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .tetris-stat strong {
+      color: var(--gold);
+      font: 600 1.05rem var(--sans);
+    }
+
+    .tetris-ai {
+      cursor: pointer;
+      transition: border-color .25s ease;
+    }
+
+    .tetris-ai:hover {
+      border-color: var(--gold);
+    }
+
+    .tetris-restart {
+      background: var(--gold);
+      color: #21211c;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    #tetris-ai-toggle {
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--muted);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      height: 22px;
+      position: relative;
+      transition: background .25s ease;
+      width: 40px;
+      flex: 0 0 auto;
+    }
+
+    #tetris-ai-toggle::after {
+      background: var(--night);
+      border-radius: 50%;
+      content: "";
+      height: 16px;
+      left: 3px;
+      position: absolute;
+      top: 3px;
+      transition: transform .25s ease;
+      width: 16px;
+    }
+
+    #tetris-ai-toggle:checked {
+      background: var(--gold);
+    }
+
+    #tetris-ai-toggle:checked::after {
+      transform: translateX(18px);
+    }
+
+    .tetris-next {
+      align-items: center;
+    }
+
+    #tetris-preview {
+      height: 64px;
+      width: 64px;
+    }
+
+    .tetris-touch {
+      display: grid;
+      gap: .5rem;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: auto;
+    }
+
+    .tetris-touch button[data-act="soft"] {
+      grid-column: span 4;
+    }
+
+    .tetris-touch button {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: .8rem 0;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .tetris-touch button:active {
+      background: rgba(215, 189, 131, .18);
+      border-color: var(--gold);
+    }
+
+    .g2048-frame {
+      background: #0a0c0c;
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .28);
+      margin: 0 auto;
+      max-width: 430px;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    .g2048-grid {
+      aspect-ratio: 1;
+      display: grid;
+      gap: var(--g2048-gap, 8px);
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      padding: var(--g2048-gap, 8px);
+      touch-action: none;
+      width: 100%;
+      --g2048-gap: clamp(5px, 1.4vw, 10px);
+    }
+
+    .g2048-tile {
+      align-items: center;
+      background: #14181a;
+      border-radius: 8px;
+      color: var(--ink);
+      display: flex;
+      font: 600 clamp(.95rem, 3.4vw, 1.55rem) var(--sans);
+      justify-content: center;
+      transition: background .12s ease;
+    }
+
+    .g2048-new {
+      background: var(--gold);
+      color: #21211c;
+      cursor: pointer;
+    }
+
     .mixer-panel {
       max-width: 1120px;
       padding-left: 1rem;
@@ -961,6 +1207,27 @@
         padding-top: 1.4rem;
       }
 
+      .tetris-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .tetris-stage {
+        grid-template-columns: 1fr;
+      }
+
+      #snake-board {
+        display: block;
+        height: auto;
+        touch-action: none;
+        width: 100%;
+      }
+
+      .tetris-touch button {
+        padding: 1rem 0;
+      }
+
       .mixer-panel {
         padding: 2rem .5rem;
       }
@@ -1039,6 +1306,190 @@
       }
     }
 
+    .ai-panel {
+      max-width: 1020px;
+    }
+
+    .ai-grid {
+      align-items: stretch;
+      display: grid;
+      gap: 1.3rem;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, .9fr);
+    }
+
+    .ai-chat-card,
+    .ai-image-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+      padding: 1.4rem;
+    }
+
+    .ai-image-card h3 {
+      font: 400 1.25rem var(--serif);
+      margin: 0;
+    }
+
+    .ai-controls {
+      display: flex;
+      gap: .6rem;
+    }
+
+    .ai-controls select {
+      background: var(--night);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--ink);
+      flex: 1;
+      font: inherit;
+      padding: .55rem .75rem;
+    }
+
+    .ai-controls .tetris-start {
+      padding: .55rem 1.1rem;
+    }
+
+    .ai-status {
+      color: var(--muted);
+      font-size: .78rem;
+      min-height: 1.2em;
+    }
+
+    .ai-progress-wrap {
+      background: var(--night);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .ai-progress {
+      background: linear-gradient(90deg, var(--mint), var(--gold));
+      height: 100%;
+      transition: width .25s ease;
+      width: 0%;
+    }
+
+    .ai-chat {
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: .55rem;
+      min-height: 300px;
+      overflow-y: auto;
+      padding: .9rem;
+    }
+
+    .ai-msg {
+      border-radius: 1rem;
+      font-size: .88rem;
+      line-height: 1.6;
+      max-width: 85%;
+      padding: .55rem .85rem;
+      white-space: pre-wrap;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--gold);
+      color: #21211c;
+    }
+
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: var(--night);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .ai-msg.bot.error {
+      border-color: rgba(226, 108, 108, .5);
+      color: #e26c6c;
+    }
+
+    .ai-form {
+      display: flex;
+      gap: .5rem;
+    }
+
+    .ai-form input {
+      background: var(--night);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--ink);
+      flex: 1;
+      font: inherit;
+      min-width: 0;
+      padding: .6rem .8rem;
+    }
+
+    .ai-form input:focus {
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    .ai-form button {
+      background: var(--gold);
+      border: 0;
+      border-radius: .75rem;
+      color: #21211c;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 700;
+      padding: .6rem 1rem;
+      transition: background .2s ease;
+    }
+
+    .ai-form button:disabled {
+      cursor: not-allowed;
+      opacity: .5;
+    }
+
+    .ai-form button:not(:disabled):hover {
+      background: #e8d5a5;
+    }
+
+    .ai-image-frame {
+      aspect-ratio: 1;
+      background: #080909;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      display: flex;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .ai-image-frame img {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .ai-image-placeholder {
+      align-items: center;
+      color: var(--muted);
+      display: flex;
+      font-size: .82rem;
+      justify-content: center;
+      margin: auto;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .ai-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-chat {
+        min-height: 220px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html.motion-off {
         scroll-behavior: auto;
@@ -1060,6 +1511,14 @@
           tabindex="-1" data-page="hyperion">Hyperion</button>
         <button class="tab" id="tab-physpiano" role="tab" aria-selected="false" aria-controls="panel-physpiano"
           tabindex="-1" data-page="physpiano">PhysPiano</button>
+        <button class="tab" id="tab-tetris" role="tab" aria-selected="false" aria-controls="panel-tetris" tabindex="-1"
+          data-page="tetris">Tetris</button>
+        <button class="tab" id="tab-2048" role="tab" aria-selected="false" aria-controls="panel-2048" tabindex="-1"
+          data-page="2048">2048</button>
+        <button class="tab" id="tab-snake" role="tab" aria-selected="false" aria-controls="panel-snake" tabindex="-1"
+          data-page="snake">Snake</button>
+        <button class="tab" id="tab-ai" role="tab" aria-selected="false" aria-controls="panel-ai" tabindex="-1"
+          data-page="ai">AI</button>
         <button class="tab" id="tab-mixer" role="tab" aria-selected="false" aria-controls="panel-mixer" tabindex="-1"
           data-page="mixer">Mixer</button>
       </nav>
@@ -1212,6 +1671,185 @@
         <div class="reveal" data-reveal="right">
           <h3>Open project</h3>
           <p><a class="text-link" href="https://github.com/FRSK1214/PhysPiano">Explore PhysPiano on GitHub ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel tetris-panel" id="panel-tetris" role="tabpanel" aria-labelledby="tab-tetris" hidden>
+      <div class="tetris-heading reveal" data-reveal="left">
+        <div>
+          <p class="eyebrow">A small game</p>
+          <h1>Tet<span>ris</span></h1>
+        </div>
+        <p>A minimal, responsive Tetris. Arrows or swipe to move, tap or ↑ to rotate, space or ↓ to hard drop.
+          Turn on <em>AI mode</em> to watch the game play itself.</p>
+      </div>
+
+      <div class="tetris-stage reveal" data-reveal="left">
+        <div class="tetris-frame">
+          <canvas id="tetris-board"></canvas>
+          <div class="tetris-overlay" id="tetris-overlay">
+            <button class="tetris-start" id="tetris-start" type="button">Play</button>
+          </div>
+        </div>
+
+        <aside class="tetris-side">
+          <label class="tetris-stat tetris-ai" for="tetris-ai-toggle">
+            <span>AI mode</span>
+            <input type="checkbox" id="tetris-ai-toggle">
+          </label>
+          <button class="tetris-stat tetris-restart" id="tetris-restart" type="button">
+            <span>Restart</span><span aria-hidden="true">↻</span>
+          </button>
+          <div class="tetris-stat">
+            <span>Score</span><strong id="tetris-score">0</strong>
+          </div>
+          <div class="tetris-stat">
+            <span>Lines</span><strong id="tetris-lines">0</strong>
+          </div>
+          <div class="tetris-stat">
+            <span>Level</span><strong id="tetris-level">1</strong>
+          </div>
+          <div class="tetris-stat tetris-next">
+            <span>Next</span>
+            <canvas id="tetris-preview" width="96" height="96"></canvas>
+          </div>
+          <div class="tetris-touch">
+            <button type="button" data-act="left" aria-label="Move left">←</button>
+            <button type="button" data-act="rotate" aria-label="Rotate">⟳</button>
+            <button type="button" data-act="right" aria-label="Move right">→</button>
+            <button type="button" data-act="drop" aria-label="Hard drop">⤓</button>
+            <button type="button" data-act="soft" aria-label="Soft drop">↓</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="tab-panel tetris-panel" id="panel-2048" role="tabpanel" aria-labelledby="tab-2048" hidden>
+      <div class="tetris-heading reveal" data-reveal="left">
+        <div>
+          <p class="eyebrow">A small puzzle</p>
+          <h1>20<span>48</span></h1>
+        </div>
+        <p>Slide tiles to merge equal numbers. Reach <em>2048</em>. Arrows, swipe, or the buttons below.</p>
+      </div>
+
+      <div class="tetris-stage reveal" data-reveal="left">
+        <div class="g2048-frame">
+          <div class="g2048-grid" id="g2048-grid"></div>
+          <div class="tetris-overlay" id="g2048-overlay">
+            <button class="tetris-start" id="g2048-restart" type="button">Play again</button>
+          </div>
+        </div>
+
+        <aside class="tetris-side">
+          <label class="tetris-stat tetris-ai" for="g2048-ai-toggle">
+            <span>AI mode</span>
+            <input type="checkbox" id="g2048-ai-toggle">
+          </label>
+          <div class="tetris-stat">
+            <span>Score</span><strong id="g2048-score">0</strong>
+          </div>
+          <div class="tetris-stat">
+            <span>Best</span><strong id="g2048-best">0</strong>
+          </div>
+          <button class="tetris-stat g2048-new" id="g2048-new" type="button">
+            <span>New game</span><span aria-hidden="true">↻</span>
+          </button>
+          <div class="tetris-touch">
+            <button type="button" data-act="left" aria-label="Slide left">←</button>
+            <button type="button" data-act="up" aria-label="Slide up">↑</button>
+            <button type="button" data-act="down" aria-label="Slide down">↓</button>
+            <button type="button" data-act="right" aria-label="Slide right">→</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="tab-panel tetris-panel" id="panel-snake" role="tabpanel" aria-labelledby="tab-snake" hidden>
+      <div class="tetris-heading reveal" data-reveal="left">
+        <div>
+          <p class="eyebrow">A classic snake</p>
+          <h1>Sna<span>ke</span></h1>
+        </div>
+        <p>Eat, grow, and don't bite yourself. Arrows or swipe to steer, space to pause. Flip on <em>AI mode</em> to watch it play.</p>
+      </div>
+
+      <div class="tetris-stage reveal" data-reveal="left">
+        <div class="tetris-frame">
+          <canvas id="snake-board"></canvas>
+          <div class="tetris-overlay" id="snake-overlay">
+            <button class="tetris-start" id="snake-start" type="button">Play</button>
+          </div>
+        </div>
+
+        <aside class="tetris-side">
+          <label class="tetris-stat tetris-ai" for="snake-ai-toggle">
+            <span>AI mode</span>
+            <input type="checkbox" id="snake-ai-toggle">
+          </label>
+          <div class="tetris-stat">
+            <span>Score</span><strong id="snake-score">0</strong>
+          </div>
+          <div class="tetris-stat">
+            <span>Best</span><strong id="snake-best">0</strong>
+          </div>
+          <button class="tetris-stat tetris-restart" id="snake-restart" type="button">
+            <span>Restart</span><span aria-hidden="true">↻</span>
+          </button>
+          <div class="tetris-touch">
+            <button type="button" data-act="up" aria-label="Turn up">↑</button>
+            <button type="button" data-act="left" aria-label="Turn left">←</button>
+            <button type="button" data-act="down" aria-label="Turn down">↓</button>
+            <button type="button" data-act="right" aria-label="Turn right">→</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="tab-panel ai-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+      <div class="tetris-heading reveal" data-reveal="left">
+        <div>
+          <p class="eyebrow">Runs in your browser</p>
+          <h1>AI <span>Lab</span></h1>
+        </div>
+        <p>A small chat model runs locally with Transformers.js—free, private, no keys. Images come from the free
+          Pollinations endpoint.</p>
+      </div>
+
+      <div class="ai-grid reveal" data-reveal="left">
+        <div class="ai-chat-card">
+          <div class="ai-controls">
+            <select id="ai-model">
+              <option value="onnx-community/Qwen2.5-0.5B-Instruct" selected>Qwen2.5 · 0.5B</option>
+              <option value="onnx-community/SmolLM2-360M-Instruct">SmolLM2 · 360M</option>
+              <option value="onnx-community/SmolLM2-135M-Instruct">SmolLM2 · 135M</option>
+            </select>
+            <button id="ai-load" class="tetris-start" type="button">Load model</button>
+          </div>
+          <div id="ai-status" class="ai-status">Model not loaded.</div>
+          <div class="ai-progress-wrap" id="ai-progress-wrap" hidden>
+            <div id="ai-progress" class="ai-progress"></div>
+          </div>
+          <div id="ai-chat" class="ai-chat" aria-live="polite"></div>
+          <form id="ai-form" class="ai-form">
+            <input id="ai-input" type="text" placeholder="Type a message…" autocomplete="off" disabled>
+            <button id="ai-send" type="submit" disabled>Send</button>
+          </form>
+        </div>
+
+        <div class="ai-image-card">
+          <h3>Image generator</h3>
+          <form id="img-form" class="ai-form">
+            <input id="img-input" type="text" placeholder="A cat made of gold wire…" autocomplete="off">
+            <button id="img-send" type="submit">Make</button>
+          </form>
+          <div id="img-status" class="ai-status">Free tier: 1 image / 45 s (Pollinations.ai). </div>
+          <div class="ai-image-frame">
+            <img id="img-out" alt="Generated image" hidden>
+            <div id="img-placeholder" class="ai-image-placeholder">Your image will appear here</div>
+          </div>
+          <a id="img-link" class="text-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open full size ↗</a>
         </div>
       </div>
     </section>
@@ -1909,6 +2547,944 @@
     }
 
 
+  </script>
+
+  <script>
+    // ===== Tetris =====
+    (() => {
+      const COLS = 10, ROWS = 20;
+      const COLORS = ['#d7bd83', '#a7c7b1', '#8fa5c0', '#c98f6f', '#a08fbf', '#9fbf87', '#c96f7f'];
+      const SHAPES = [[
+        [[1, 1, 1, 1]], // I
+        [[1, 1], [1, 1]], // O
+        [[0, 1, 0], [1, 1, 1]], // T
+        [[0, 1, 1], [1, 1, 0]], // S
+        [[1, 1, 0], [0, 1, 1]], // Z
+        [[1, 0, 0], [1, 1, 1]], // J
+        [[0, 0, 1], [1, 1, 1]] // L
+      ], null];
+
+      const boardCv = document.getElementById('tetris-board');
+      const bctx = boardCv.getContext('2d');
+      const prevCv = document.getElementById('tetris-preview');
+      const pctx = prevCv.getContext('2d');
+      const overlay = document.getElementById('tetris-overlay');
+      const startBtn = document.getElementById('tetris-start');
+      const aiToggle = document.getElementById('tetris-ai-toggle');
+      const scoreEl = document.getElementById('tetris-score');
+      const linesEl = document.getElementById('tetris-lines');
+      const levelEl = document.getElementById('tetris-level');
+      const panel = document.getElementById('panel-tetris');
+
+      let grid, cur, next, bag, score, lines, level, dropTimer, dropInterval, raf;
+      let running = false, started = false, over = false, cell = 24;
+
+      const emptyGrid = () => Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+
+      function refillBag() {
+        bag = [0, 1, 2, 3, 4, 5, 6];
+        for (let i = bag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [bag[i], bag[j]] = [bag[j], bag[i]];
+        }
+      }
+
+      function spawn(type) {
+        const t = type ?? bag.pop();
+        if (!type && bag.length === 0) refillBag();
+        const shape = SHAPES[0][t].map(row => row.slice());
+        return { shape: shape, type: t, x: Math.floor((COLS - shape[0].length) / 2), y: 0 };
+      }
+
+      function collide(p, dx = 0, dy = 0, shape = p.shape) {
+        for (let y = 0; y < shape.length; y++) {
+          for (let x = 0; x < shape[y].length; x++) {
+            if (!shape[y][x]) continue;
+            const nx = p.x + x + dx, ny = p.y + y + dy;
+            if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+            if (ny >= 0 && grid[ny][nx]) return true;
+          }
+        }
+        return false;
+      }
+
+      function rotate(shape) {
+        const h = shape.length, w = shape[0].length;
+        return Array.from({ length: w }, (_, y) => Array.from({ length: h }, (_, x) => shape[h - 1 - x][y]));
+      }
+
+      function tryRotate() {
+        const r = rotate(cur.shape);
+        for (const dx of [0, -1, 1, -2, 2]) {
+          if (!collide(cur, dx, 0, r)) { cur.shape = r; cur.x += dx; return; }
+        }
+      }
+
+      function merge() {
+        cur.shape.forEach((row, y) => row.forEach((v, x) => {
+          if (v && cur.y + y >= 0) grid[cur.y + y][cur.x + x] = cur.type + 1;
+        }));
+      }
+
+      function clearLines() {
+        let n = 0;
+        for (let y = ROWS - 1; y >= 0; y--) {
+          if (grid[y].every(v => v)) { grid.splice(y, 1); grid.unshift(Array(COLS).fill(0)); n++; y++; }
+        }
+        if (n) {
+          lines += n;
+          score += [0, 100, 300, 500, 800][n] * level;
+          level = Math.floor(lines / 10) + 1;
+          dropInterval = Math.max(90, 620 - (level - 1) * 55);
+          updateStats();
+        }
+      }
+
+      function lock() {
+        merge();
+        clearLines();
+        cur = next;
+        next = spawn();
+        drawPreview();
+        if (collide(cur)) gameOver();
+      }
+
+      function step() {
+        if (!collide(cur, 0, 1)) cur.y++;
+        else lock();
+      }
+
+      function hardDrop() {
+        while (!collide(cur, 0, 1)) { cur.y++; score += 2; }
+        updateStats();
+        lock();
+      }
+
+      function move(dir) {
+        if (!collide(cur, dir, 0)) cur.x += dir;
+      }
+
+      function updateStats() {
+        scoreEl.textContent = score;
+        linesEl.textContent = lines;
+        levelEl.textContent = level;
+      }
+
+      function resize() {
+        const w = boardCv.parentElement.clientWidth;
+        cell = Math.floor(w / COLS);
+        boardCv.width = cell * COLS;
+        boardCv.height = cell * ROWS;
+        draw();
+      }
+
+      function cellRect(ctx, x, y, size, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, size, size);
+        ctx.fillStyle = 'rgba(255,255,255,.16)';
+        ctx.fillRect(x, y, size, size * .32);
+        ctx.fillStyle = 'rgba(0,0,0,.22)';
+        ctx.fillRect(x, y + size * .78, size, size * .22);
+      }
+
+      let now = 0;
+      function draw() {
+        bctx.clearRect(0, 0, boardCv.width, boardCv.height);
+        bctx.strokeStyle = 'rgba(235,232,213,.05)';
+        for (let x = 1; x < COLS; x++) { bctx.beginPath(); bctx.moveTo(x * cell, 0); bctx.lineTo(x * cell, boardCv.height); bctx.stroke(); }
+        for (let y = 1; y < ROWS; y++) { bctx.beginPath(); bctx.moveTo(0, y * cell); bctx.lineTo(boardCv.width, y * cell); bctx.stroke(); }
+        grid.forEach((row, y) => row.forEach((v, x) => {
+          if (v) cellRect(bctx, x * cell, y * cell, cell, COLORS[v - 1]);
+        }));
+        if (cur) {
+          // Blinking ghost: landing position of the current piece
+          let gy = cur.y;
+          while (!collide(cur, 0, gy - cur.y + 1)) gy++;
+          if (gy > cur.y) {
+            const pulse = .28 + .28 * Math.sin(now / 130);
+            bctx.save();
+            bctx.globalAlpha = pulse;
+            bctx.strokeStyle = COLORS[cur.type];
+            bctx.lineWidth = 2;
+            cur.shape.forEach((row, y) => row.forEach((v, x) => {
+              if (v && gy + y >= 0) {
+                bctx.strokeRect((cur.x + x) * cell + 1, (gy + y) * cell + 1, cell - 2, cell - 2);
+                bctx.globalAlpha = pulse * .3;
+                bctx.fillStyle = COLORS[cur.type];
+                bctx.fillRect((cur.x + x) * cell + 2, (gy + y) * cell + 2, cell - 4, cell - 4);
+                bctx.globalAlpha = pulse;
+              }
+            }));
+            bctx.restore();
+          }
+          cur.shape.forEach((row, y) => row.forEach((v, x) => {
+            if (v && cur.y + y >= 0) cellRect(bctx, (cur.x + x) * cell, (cur.y + y) * cell, cell, COLORS[cur.type]);
+          }));
+        }
+      }
+
+      function drawPreview() {
+        const s = 20;
+        pctx.clearRect(0, 0, prevCv.width, prevCv.height);
+        if (!next) return;
+        const sh = next.shape;
+        const ox = (prevCv.width - sh[0].length * s) / 2;
+        const oy = (prevCv.height - sh.length * s) / 2;
+        sh.forEach((row, y) => row.forEach((v, x) => {
+          if (v) cellRect(pctx, ox + x * s, oy + y * s, s, COLORS[next.type]);
+        }));
+      }
+
+      // ----- Simple heuristic AI: pick the rotation/column whose hard drop
+      // scores best on heights, holes, bumpiness and cleared lines. -----
+      function evaluate(g) {
+        const heights = Array(COLS).fill(0);
+        for (let x = 0; x < COLS; x++) {
+          for (let y = 0; y < ROWS; y++) {
+            if (g[y][x]) { heights[x] = ROWS - y; break; }
+          }
+        }
+        let holes = 0;
+        for (let x = 0; x < COLS; x++) {
+          let filled = false;
+          for (let y = 0; y < ROWS; y++) {
+            if (g[y][x]) filled = true;
+            else if (filled) holes++;
+          }
+        }
+        let bump = 0, agg = 0;
+        for (let x = 0; x < COLS; x++) {
+          agg += heights[x];
+          if (x) bump += Math.abs(heights[x] - heights[x - 1]);
+        }
+        let cleared = 0;
+        for (let y = 0; y < ROWS; y++) if (g[y].every(v => v)) cleared++;
+        return cleared * 760 - holes * 420 - agg * 9 - bump * 22;
+      }
+
+      function droppedGrid(p) {
+        const g = grid.map(r => r.slice());
+        let y = p.y;
+        const hits = (yy) => p.shape.some((row, ry) => row.some((v, rx) =>
+          v && (yy + ry >= ROWS || (yy + ry >= 0 && g[yy + ry][p.x + rx]))));
+        while (!hits(y + 1)) y++;
+        p.shape.forEach((row, ry) => row.forEach((v, rx) => {
+          if (v && y + ry >= 0) g[y + ry][p.x + rx] = 1;
+        }));
+        for (let ry = ROWS - 1; ry >= 0; ry--) {
+          if (g[ry].every(v => v)) { g.splice(ry, 1); g.unshift(Array(COLS).fill(0)); ry++; }
+        }
+        return g;
+      }
+
+      function aiPlan() {
+        let best = null;
+        let shape = cur.shape.map(r => r.slice());
+        for (let r = 0; r < 4; r++) {
+          const w = shape[0].length;
+          for (let x = -2; x < COLS; x++) {
+            const probe = { shape: shape, x: x, y: cur.y };
+            if (collide(probe, 0, 0)) continue;
+            const g = droppedGrid(probe);
+            const s = evaluate(g);
+            if (!best || s > best.score) best = { score: s, x: x, rots: r };
+          }
+          shape = rotate(shape);
+        }
+        return best;
+      }
+
+      function aiStep() {
+        const plan = aiPlan();
+        if (!plan) return;
+        let r = plan.rots;
+        while (r-- > 0) {
+          const before = cur.shape;
+          tryRotate();
+          if (cur.shape === before) return; // rotation blocked; fall through
+        }
+        if (cur.x < plan.x) move(1);
+        else if (cur.x > plan.x) move(-1);
+        else hardDrop();
+      }
+
+      function loop(ts) {
+        now = ts;
+        raf = requestAnimationFrame(loop);
+        if (!running) { draw(); return; }
+        if (aiToggle.checked && cur) {
+          aiStep();
+          if (running) updateStats();
+          draw();
+          return;
+        }
+        if (ts - dropTimer >= dropInterval) { dropTimer = ts; step(); updateStats(); }
+        draw();
+      }
+
+      function start() {
+        grid = emptyGrid();
+        refillBag();
+        cur = spawn();
+        next = spawn();
+        score = 0; lines = 0; level = 1;
+        dropTimer = 0; dropInterval = 620;
+        running = true; started = true; over = false;
+        overlay.classList.add('hidden');
+        updateStats();
+        drawPreview();
+        resize();
+      }
+
+      function suspend(text) {
+        if (started && !over) {
+          running = false;
+          startBtn.textContent = text;
+          overlay.classList.remove('hidden');
+        }
+      }
+
+      function gameOver() {
+        running = false;
+        over = true;
+        startBtn.textContent = `Score ${score} — Play again`;
+        overlay.classList.remove('hidden');
+      }
+
+      function pauseIfHidden() {
+        if (panel.hidden) suspend('Resume');
+      }
+
+      document.addEventListener('keydown', e => {
+        if (panel.hidden || !running) return;
+        const k = e.key;
+        if (k === 'ArrowLeft') { move(-1); e.preventDefault(); }
+        else if (k === 'ArrowRight') { move(1); e.preventDefault(); }
+        else if (k === 'ArrowDown') { step(); e.preventDefault(); }
+        else if (k === 'ArrowUp') { tryRotate(); e.preventDefault(); }
+        else if (k === ' ') { hardDrop(); e.preventDefault(); }
+        else if (k.toLowerCase() === 'p') running = !running;
+      });
+
+      // Touch: swipe on the board
+      let tx = 0, ty = 0, moved = 0, consumed = false;
+      boardCv.addEventListener('touchstart', e => {
+        const t = e.touches[0];
+        tx = t.clientX; ty = t.clientY; moved = 0; consumed = false;
+      }, { passive: true });
+      boardCv.addEventListener('touchmove', e => {
+        if (!running) return;
+        const t = e.touches[0];
+        const dx = t.clientX - tx, dy = t.clientY - ty;
+        if (Math.abs(dx) >= cell) { move(Math.sign(dx)); tx = t.clientX; moved = 1; }
+        if (dy >= cell) { step(); ty = t.clientY; moved = 1; }
+      }, { passive: true });
+      boardCv.addEventListener('touchend', () => {
+        if (running && !moved && !consumed) tryRotate();
+      });
+
+      // Touch buttons
+      document.querySelectorAll('.tetris-touch button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (panel.hidden || !running) return;
+          const act = btn.dataset.act;
+          if (act === 'left') move(-1);
+          else if (act === 'right') move(1);
+          else if (act === 'rotate') tryRotate();
+          else if (act === 'drop') hardDrop();
+          else if (act === 'soft') step();
+        });
+      });
+
+      startBtn.addEventListener('click', () => {
+        if (started && !over) { running = true; overlay.classList.add('hidden'); } // resume
+        else start();
+      });
+      document.getElementById('tetris-restart').addEventListener('click', start);
+      new MutationObserver(pauseIfHidden).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) suspend('Resume');
+      });
+      window.addEventListener('resize', () => { if (started) resize(); });
+
+      grid = emptyGrid();
+      resize();
+      loop(0);
+    })();
+    // ===== /Tetris =====
+  </script>
+
+  <script>
+    // ===== 2048 =====
+    (() => {
+      const SIZE = 4;
+      const COLORS = {
+        2: '#3c423d', 4: '#4c534a', 8: '#6b7a5e', 16: '#a7c7b1', 32: '#9fbf87',
+        64: '#d7bd83', 128: '#e8d5a5', 256: '#c98f6f', 512: '#c96f7f',
+        1024: '#a08fbf', 2048: '#f0e2c0', 4096: '#f0e2c0'
+      };
+      const LIGHT = new Set([16, 32, 64, 128, 256, 512, 1024, 2048, 4096]);
+
+      const gridEl = document.getElementById('g2048-grid');
+      const overlay = document.getElementById('g2048-overlay');
+      const restartBtn = document.getElementById('g2048-restart');
+      const newBtn = document.getElementById('g2048-new');
+      const scoreEl = document.getElementById('g2048-score');
+      const bestEl = document.getElementById('g2048-best');
+      const aiToggle = document.getElementById('g2048-ai-toggle');
+      const panel = document.getElementById('panel-2048');
+
+      let grid, score, best = +(localStorage.getItem('g2048-best') || 0), won = false;
+      bestEl.textContent = best;
+
+      const cells = [];
+      for (let i = 0; i < SIZE * SIZE; i++) {
+        const d = document.createElement('div');
+        d.className = 'g2048-tile';
+        gridEl.appendChild(d);
+        cells.push(d);
+      }
+
+      function spawn() {
+        const empty = [];
+        grid.forEach((v, i) => { if (!v) empty.push(i); });
+        if (!empty.length) return;
+        const i = empty[Math.floor(Math.random() * empty.length)];
+        grid[i] = Math.random() < 0.9 ? 2 : 4;
+      }
+
+      function render() {
+        cells.forEach((d, i) => {
+          const v = grid[i];
+          d.textContent = v || '';
+          d.style.background = v ? (COLORS[v] || '#f0e2c0') : '#14181a';
+          d.style.color = LIGHT.has(v) ? '#21211c' : 'var(--ink)';
+        });
+        scoreEl.textContent = score;
+      }
+
+      function lineIndices(dir) {
+        const lines = [];
+        for (let i = 0; i < SIZE; i++) {
+          const line = [];
+          for (let j = 0; j < SIZE; j++) {
+            if (dir === 'left') line.push(i * SIZE + j);
+            else if (dir === 'right') line.push(i * SIZE + (SIZE - 1 - j));
+            else if (dir === 'up') line.push(j * SIZE + i);
+            else line.push((SIZE - 1 - j) * SIZE + i);
+          }
+          lines.push(line);
+        }
+        return lines;
+      }
+
+      function slide(dir, g = grid, scoring = true) {
+        const before = g.join(',');
+        for (const line of lineIndices(dir)) {
+          const vals = line.map(i => g[i]).filter(v => v);
+          for (let k = 0; k < vals.length - 1; k++) {
+            if (vals[k] === vals[k + 1]) {
+              vals[k] *= 2;
+              if (scoring) {
+                score += vals[k];
+                if (vals[k] === 2048) won = true;
+              }
+              vals.splice(k + 1, 1);
+            }
+          }
+          for (let k = 0; k < SIZE; k++) g[line[k]] = vals[k] || 0;
+        }
+        return before !== g.join(',');
+      }
+
+      // ----- Simple heuristic AI: maximize empty cells, smoothness and monotonicity. -----
+      function evalBoard(g) {
+        let empty = 0;
+        g.forEach(v => { if (!v) empty++; });
+        let smooth = 0, inc = 0, dec = 0;
+        for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+          const v = g[r * SIZE + c];
+          if (c < SIZE - 1) { const d = Math.abs(v - g[r * SIZE + c + 1]); smooth -= d; }
+          if (r < SIZE - 1) { const d = Math.abs(v - g[(r + 1) * SIZE + c]); smooth -= d; }
+        }
+        for (let i = 0; i < SIZE; i++) {
+          for (let c = 0; c < SIZE - 1; c++) {
+            const a = g[i * SIZE + c], b = g[i * SIZE + c + 1];
+            if (a && b) (a <= b ? inc++ : dec++);
+          }
+          for (let r = 0; r < SIZE - 1; r++) {
+            const a = g[r * SIZE + i], b = g[(r + 1) * SIZE + i];
+            if (a && b) (a <= b ? inc++ : dec++);
+          }
+        }
+        return empty * 260 + smooth * 7 + Math.max(inc, dec) * 14;
+      }
+
+      function bestDir() {
+        let best = null;
+        for (const dir of ['up', 'down', 'left', 'right']) {
+          const g = grid.slice();
+          if (!slide(dir, g, false)) continue;
+          const s = evalBoard(g);
+          if (!best || s > best.s) best = { dir: dir, s: s };
+        }
+        return best && best.dir;
+      }
+
+      setInterval(() => {
+        if (aiToggle.checked && !panel.hidden && overlay.classList.contains('hidden') && canMove()) {
+          const d = bestDir();
+          if (d) move(d);
+        }
+      }, 150);
+
+      function canMove() {
+        if (grid.some(v => !v)) return true;
+        for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+          const v = grid[r * SIZE + c];
+          if (c < SIZE - 1 && v === grid[r * SIZE + c + 1]) return true;
+          if (r < SIZE - 1 && v === grid[(r + 1) * SIZE + c]) return true;
+        }
+        return false;
+      }
+
+      function updateBest() {
+        if (score > best) { best = score; localStorage.setItem('g2048-best', best); }
+        bestEl.textContent = best;
+      }
+
+      function gameOver() {
+        overlay.classList.remove('hidden');
+      }
+
+      function move(dir) {
+        if (slide(dir)) {
+          spawn();
+          updateBest();
+          render();
+          if (!canMove()) gameOver();
+        }
+      }
+
+      function newGame() {
+        grid = Array(SIZE * SIZE).fill(0);
+        score = 0; won = false;
+        spawn(); spawn();
+        overlay.classList.add('hidden');
+        updateBest();
+        render();
+      }
+
+      restartBtn.addEventListener('click', newGame);
+      newBtn.addEventListener('click', newGame);
+
+      document.addEventListener('keydown', e => {
+        if (panel.hidden) return;
+        const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+        if (map[e.key]) { move(map[e.key]); e.preventDefault(); }
+      });
+
+      // Swipe
+      let sx = 0, sy = 0;
+      gridEl.addEventListener('touchstart', e => {
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      gridEl.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+        move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+      });
+
+      document.querySelectorAll('#panel-2048 .tetris-touch button').forEach(btn => {
+        btn.addEventListener('click', () => { if (!panel.hidden) move(btn.dataset.act); });
+      });
+
+      newGame();
+    })();
+    // ===== /2048 =====
+  </script>
+
+  <script>
+    // ===== Snake =====
+    (() => {
+      const COLS = 20, ROWS = 20;
+      const boardCv = document.getElementById('snake-board');
+      const sctx = boardCv.getContext('2d');
+      const overlay = document.getElementById('snake-overlay');
+      const startBtn = document.getElementById('snake-start');
+      const scoreEl = document.getElementById('snake-score');
+      const bestEl = document.getElementById('snake-best');
+      const aiToggle = document.getElementById('snake-ai-toggle');
+      const panel = document.getElementById('panel-snake');
+      const DIRS = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+
+      let snake, dir, queue, food, score, stepMs, lastStep, raf, cell = 20;
+      let running = false, started = false, over = false;
+      let best = +(localStorage.getItem('snake-best') || 0);
+      bestEl.textContent = best;
+
+      function resize() {
+        const maxW = Math.min(430, (window.innerHeight - 240) / 1.0);
+        const w = Math.min(boardCv.parentElement.clientWidth, maxW);
+        cell = Math.floor(w / COLS);
+        boardCv.width = cell * COLS;
+        boardCv.height = cell * ROWS;
+        draw();
+      }
+
+      function placeFood() {
+        do {
+          food = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) };
+        } while (snake.some(s => s.x === food.x && s.y === food.y));
+      }
+
+      function reset() {
+        snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+        dir = { x: 1, y: 0 };
+        queue = [];
+        score = 0;
+        stepMs = 160;
+        placeFood();
+        scoreEl.textContent = '0';
+        running = true; started = true; over = false;
+        lastStep = 0;
+        overlay.classList.add('hidden');
+        resize();
+      }
+
+      function turn(d) {
+        const last = queue.length ? queue[queue.length - 1] : dir;
+        if ((d.x === -last.x && d.y === -last.y) || (d.x === last.x && d.y === last.y)) return;
+        if (queue.length < 2) queue.push(d);
+      }
+
+      // ----- Simple heuristic AI: flood-fill free space from each candidate
+      // head cell; prefer survival (enough room to keep moving), then food. -----
+      function aiPick() {
+        const occ = new Set(snake.slice(0, snake.length - 1).map(s => s.x + ',' + s.y));
+        let bestD = null, bestS = -Infinity;
+        for (const d of DIRS) {
+          const h = { x: snake[0].x + d.x, y: snake[0].y + d.y };
+          if (h.x < 0 || h.x >= COLS || h.y < 0 || h.y >= ROWS || occ.has(h.x + ',' + h.y)) continue;
+          const blocked = new Set(occ); blocked.add(h.x + ',' + h.y);
+          const seen = new Set([h.x + ',' + h.y]);
+          const q = [h]; let area = 0;
+          while (q.length) {
+            const c = q.pop(); area++;
+            for (const nd of DIRS) {
+              const nx = c.x + nd.x, ny = c.y + nd.y, k = nx + ',' + ny;
+              if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS || seen.has(k) || blocked.has(k)) continue;
+              seen.add(k); q.push({ x: nx, y: ny });
+            }
+          }
+          const s = (area < snake.length ? area * 200 - 30000 : 0)
+            - Math.abs(h.x - food.x) - Math.abs(h.y - food.y);
+          if (s > bestS) { bestS = s; bestD = d; }
+        }
+        if (bestD) dir = bestD;
+      }
+
+      function step() {
+        if (aiToggle.checked) aiPick();
+        else if (queue.length) dir = queue.shift();
+        const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+        if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS ||
+          snake.some((s, i) => i < snake.length - 1 && s.x === head.x && s.y === head.y)) {
+          return gameOver();
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score += 10;
+          scoreEl.textContent = score;
+          if (score > best) { best = score; localStorage.setItem('snake-best', best); bestEl.textContent = best; }
+          stepMs = Math.max(75, 160 - snake.length * 2);
+          placeFood();
+        } else {
+          snake.pop();
+        }
+      }
+
+      function cellBox(ctx, x, y, color, shrink = 2) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.roundRect(x * cell + shrink, y * cell + shrink, cell - shrink * 2, cell - shrink * 2, 4);
+        ctx.fill();
+      }
+
+      function draw() {
+        sctx.clearRect(0, 0, boardCv.width, boardCv.height);
+        sctx.strokeStyle = 'rgba(235,232,213,.05)';
+        for (let i = 1; i < COLS; i++) { sctx.beginPath(); sctx.moveTo(i * cell, 0); sctx.lineTo(i * cell, boardCv.height); sctx.stroke(); }
+        for (let i = 1; i < ROWS; i++) { sctx.beginPath(); sctx.moveTo(0, i * cell); sctx.lineTo(boardCv.width, i * cell); sctx.stroke(); }
+        if (food) cellBox(sctx, food.x, food.y, '#d7bd83', 3);
+        if (snake) snake.forEach((s, i) => {
+          const t = i / snake.length;
+          cellBox(sctx, s.x, s.y, i === 0 ? '#e8d5a5' : `rgba(167, 199, 177, ${1 - t * .55})`);
+        });
+      }
+
+      function loop(ts) {
+        raf = requestAnimationFrame(loop);
+        if (running && ts - lastStep >= stepMs) { lastStep = ts; step(); }
+        draw();
+      }
+
+      function suspend(text) {
+        if (started && !over) {
+          running = false;
+          startBtn.textContent = text;
+          overlay.classList.remove('hidden');
+        }
+      }
+
+      function gameOver() {
+        running = false;
+        over = true;
+        startBtn.textContent = `Score ${score} — Play again`;
+        overlay.classList.remove('hidden');
+      }
+
+      function pauseIfHidden() {
+        if (panel.hidden) suspend('Resume');
+      }
+
+      startBtn.addEventListener('click', () => {
+        if (started && !over) { running = true; overlay.classList.add('hidden'); } // resume
+        else reset();
+      });
+      document.getElementById('snake-restart').addEventListener('click', reset);
+
+      document.addEventListener('keydown', e => {
+        if (panel.hidden || over) return;
+        const k = e.key.toLowerCase();
+        if (k === 'arrowup' || k === 'w') { turn({ x: 0, y: -1 }); e.preventDefault(); }
+        else if (k === 'arrowdown' || k === 's') { turn({ x: 0, y: 1 }); e.preventDefault(); }
+        else if (k === 'arrowleft' || k === 'a') { turn({ x: -1, y: 0 }); e.preventDefault(); }
+        else if (k === 'arrowright' || k === 'd') { turn({ x: 1, y: 0 }); e.preventDefault(); }
+        else if (k === ' ') {
+          if (running) suspend('Resume');
+          else if (!over && overlay.classList.contains('hidden') === false) { running = true; overlay.classList.add('hidden'); }
+          e.preventDefault();
+        }
+      });
+
+      // Swipe
+      let sx = 0, sy = 0;
+      boardCv.addEventListener('touchstart', e => {
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      boardCv.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+        turn(Math.abs(dx) > Math.abs(dy)
+          ? { x: Math.sign(dx), y: 0 }
+          : { x: 0, y: Math.sign(dy) });
+      });
+
+      document.querySelectorAll('#panel-snake .tetris-touch button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (panel.hidden || over || !running) return;
+          const a = btn.dataset.act;
+          turn({ up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } }[a]);
+        });
+      });
+
+      new MutationObserver(pauseIfHidden).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) suspend('Resume'); });
+      window.addEventListener('resize', () => { if (started) resize(); });
+
+      snake = [];
+      resize();
+      loop(0);
+    })();
+    // ===== /Snake =====
+  </script>
+
+  <script>
+    // ===== AI Lab: Transformers.js chat (free, local) + Pollinations image (free API) =====
+    (() => {
+      const workerSource = `
+      import { pipeline, TextStreamer } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5';
+      let pipe = null; let loadedId = '';
+      async function detect() { try { const a = await navigator.gpu.requestAdapter(); return a ? 'webgpu' : 'wasm'; } catch { return 'wasm'; } }
+      self.onmessage = async e => {
+        const { cmd } = e.data;
+        if (cmd === 'load' && !pipe) {
+          let device = await detect();
+          const opts = device === 'webgpu'
+            ? { device, dtype: 'q4f16', progress_callback: p => self.postMessage({ type: 'progress', data: p }) }
+            : { device, dtype: 'q4', progress_callback: p => self.postMessage({ type: 'progress', data: p }) };
+          try {
+            pipe = await pipeline('text-generation', e.data.model_id, opts);
+            loadedId = e.data.model_id;
+            self.postMessage({ type: 'ready', data: device });
+          } catch (err) {
+            // retry once on wasm with q4 (covers machines without shader-f16)
+            try {
+              pipe = await pipeline('text-generation', e.data.model_id, { device: 'wasm', dtype: 'q4', progress_callback: p => self.postMessage({ type: 'progress', data: p }) });
+              loadedId = e.data.model_id;
+              self.postMessage({ type: 'ready', data: 'wasm' });
+            } catch (err2) { self.postMessage({ type: 'load-error', data: String(err2 || err) }); }
+          }
+        }
+        if (cmd === 'chat' && pipe) {
+          try {
+            const streamer = new TextStreamer(pipe.tokenizer, {
+              skip_prompt: true, skip_special_tokens: true,
+              callback_function: t => self.postMessage({ type: 'token', data: t })
+            });
+            await pipe(e.data.messages, { max_new_tokens: 320, do_sample: true, temperature: 0.7, top_p: 0.9, streamer });
+            self.postMessage({ type: 'done' });
+          } catch (err) { self.postMessage({ type: 'error', data: String(err) }); }
+        }
+      };
+      self.postMessage({ type: 'boot' });
+    `;
+
+      const worker = new Worker(URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' })), { type: 'module' });
+
+      const modelSel = document.getElementById('ai-model');
+      const loadBtn = document.getElementById('ai-load');
+      const statusEl = document.getElementById('ai-status');
+      const progWrap = document.getElementById('ai-progress-wrap');
+      const progBar = document.getElementById('ai-progress');
+      const chatEl = document.getElementById('ai-chat');
+      const form = document.getElementById('ai-form');
+      const input = document.getElementById('ai-input');
+      const sendBtn = document.getElementById('ai-send');
+      const panel = document.getElementById('panel-ai');
+
+      let history = [];
+      let generating = false;
+      let botEl = null;
+      let botText = '';
+
+      const fileProtocol = location.protocol === 'file:';
+      if (fileProtocol) statusEl.textContent = 'Note: serve this page over http(s) (e.g. GitHub Pages) — models, workers and CDN need it.';
+
+      function bubble(role, text = '', cls = '') {
+        const div = document.createElement('div');
+        div.className = `ai-msg ${role}${cls ? ' ' + cls : ''}`;
+        div.textContent = text;
+        chatEl.appendChild(div);
+        chatEl.scrollTop = chatEl.scrollHeight;
+        return div;
+      }
+
+      loadBtn.addEventListener('click', () => {
+        const id = modelSel.value;
+        statusEl.textContent = 'Loading ' + id + ' …';
+        loadBtn.disabled = true;
+        modelSel.disabled = true;
+        progWrap.hidden = false;
+        worker.postMessage({ cmd: 'load', model_id: id });
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text || generating) return;
+        input.value = '';
+        history.push({ role: 'user', content: text });
+        bubble('user', text);
+        botText = '';
+        botEl = bubble('bot', '…');
+        generating = true;
+        sendBtn.disabled = true;
+        worker.postMessage({ cmd: 'chat', messages: [{ role: 'system', content: 'You are a helpful, concise assistant.' }, ...history.slice(-7)] });
+      });
+
+      const imgForm = document.getElementById('img-form');
+      const imgInput = document.getElementById('img-input');
+      const imgStatus = document.getElementById('img-status');
+      const imgOut = document.getElementById('img-out');
+      const imgPlaceholder = document.getElementById('img-placeholder');
+      const imgLink = document.getElementById('img-link');
+      const FREE_COOLDOWN = 45000; // Pollinations free tier: 1 image / 45 s
+      let lastGen = 0, cooldownTimer = null;
+      const imgSendBtn = document.getElementById('img-send');
+
+      function updateCooldown() {
+        const remain = lastGen ? Math.ceil((lastGen + FREE_COOLDOWN - Date.now()) / 1000) : 0;
+        if (remain > 0) {
+          imgSendBtn.disabled = true;
+          imgStatus.textContent = `Free limit reached — next image in ${remain} s (1 image / 45 s).`;
+          if (!cooldownTimer) cooldownTimer = setInterval(updateCooldown, 1000);
+        } else {
+          imgSendBtn.disabled = false;
+          if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; }
+          if (imgStatus.textContent.startsWith('Free limit reached')) imgStatus.textContent = 'Free tier: 1 image / 45 s (Pollinations.ai).';
+        }
+      }
+
+      imgForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const prompt = imgInput.value.trim();
+        if (!prompt) return;
+        if (Date.now() - lastGen < FREE_COOLDOWN) { updateCooldown(); return; }
+        lastGen = Date.now();
+        updateCooldown();
+        imgStatus.textContent = 'Generating…';
+        imgOut.hidden = true;
+        imgPlaceholder.hidden = false;
+        imgPlaceholder.textContent = 'Generating…';
+        imgLink.hidden = true;
+        const seed = Math.floor(Math.random() * 1e9);
+        const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&nologo=true&seed=${seed}`;
+        imgOut.onload = () => {
+          imgOut.hidden = false;
+          imgPlaceholder.hidden = true;
+          imgLink.href = url;
+          imgLink.hidden = false;
+        };
+        imgOut.onerror = () => {
+          imgPlaceholder.textContent = 'Failed. Try again.';
+        };
+        imgOut.src = url;
+      });
+
+      worker.addEventListener('message', e => {
+        const { type, data } = e.data;
+        if (type === 'progress') {
+          if (data && data.status === 'progress' && data.total) {
+            progBar.style.width = Math.round(data.loaded / data.total * 100) + '%';
+            statusEl.textContent = 'Downloading ' + (data.file || '') + ' ' + Math.round(data.loaded / data.total * 100) + '%';
+          } else if (data && data.status === 'ready') {
+            statusEl.textContent = data.file + ' ready.';
+          }
+        } else if (type === 'ready') {
+          statusEl.textContent = `Model ready on ${data}. Have a chat!`;
+          progWrap.hidden = true;
+          loadBtn.textContent = 'Reload';
+          loadBtn.disabled = false;
+          modelSel.disabled = false;
+          input.disabled = false;
+        } else if (type === 'load-error') {
+          statusEl.textContent = 'Load failed: ' + data;
+          progWrap.hidden = true;
+          loadBtn.disabled = false;
+          modelSel.disabled = false;
+        } else if (type === 'token') {
+          botText += data;
+          botEl.textContent = botText;
+          chatEl.scrollTop = chatEl.scrollHeight;
+        } else if (type === 'done') {
+          history.push({ role: 'assistant', content: botText || '…' });
+          generating = false;
+          botEl = null;
+          sendBtn.disabled = false;
+        } else if (type === 'error') {
+          botEl.classList.add('error');
+          botEl.textContent = 'Error: ' + data;
+          generating = false;
+          botEl = null;
+          sendBtn.disabled = false;
+        }
+      });
+    })();
+    // ===== /AI Lab =====
   </script>
 </body>
 
