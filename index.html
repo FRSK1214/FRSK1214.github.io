@@ -1272,16 +1272,28 @@
 
       .tabs {
         flex: 1;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .tabs::-webkit-scrollbar {
+        display: none;
       }
 
       .tab {
-        flex: 1;
-        padding-left: .4rem;
-        padding-right: .4rem;
+        flex: 0 0 auto;
+        font-size: .76rem;
+        padding: .55rem .7rem;
+        white-space: nowrap;
       }
 
       .header-controls .tabs {
         min-width: 0;
+      }
+
+      .motion-toggle {
+        flex: 0 0 auto;
       }
 
       .motion-toggle {
@@ -2427,6 +2439,14 @@
       if (!activeTab) return;
       tabIndicator.style.width = `${activeTab.offsetWidth}px`;
       tabIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+      // keep the active tab visible when the tab strip scrolls (small screens)
+      const strip = tabIndicator.parentElement;
+      if (strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({
+          left: activeTab.offsetLeft - (strip.clientWidth - activeTab.offsetWidth) / 2,
+          behavior: 'smooth'
+        });
+      }
     }
 
     function showPage(page, updateHash = true) {
@@ -2524,6 +2544,18 @@
           requestAnimationFrame(smoothStep);
         }
         window.scrollTo({ top: currentY, behavior: 'instant' });
+      }
+
+      // Smooth, inertial-feeling wheel scrolling inside the tab strip
+      const tabStrip = document.querySelector('.tabs');
+      if (tabStrip) {
+        tabStrip.addEventListener('wheel', event => {
+          if (event.ctrlKey || event.defaultPrevented) return;
+          const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+          if (!delta) return;
+          event.preventDefault();
+          tabStrip.scrollBy({ left: delta, behavior: 'smooth' });
+        }, { passive: false });
       }
 
       window.addEventListener('wheel', event => {
