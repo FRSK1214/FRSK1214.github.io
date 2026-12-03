@@ -2625,7 +2625,7 @@
         const t = type ?? bag.pop();
         if (!type && bag.length === 0) refillBag();
         const shape = SHAPES[0][t].map(row => row.slice());
-        return { shape: shape, type: t, x: Math.floor((COLS - shape[0].length) / 2), y: 0 };
+        return { shape: shape, type: t, x: Math.floor((COLS - shape[0].length) / 2), y: 0, rot: 0 };
       }
 
       function collide(p, dx = 0, dy = 0, shape = p.shape) {
@@ -2648,7 +2648,7 @@
       function tryRotate() {
         const r = rotate(cur.shape);
         for (const dx of [0, -1, 1, -2, 2]) {
-          if (!collide(cur, dx, 0, r)) { cur.shape = r; cur.x += dx; return; }
+          if (!collide(cur, dx, 0, r)) { cur.shape = r; cur.x += dx; cur.rot = (cur.rot + 1) % 4; return; }
         }
       }
 
@@ -2767,8 +2767,7 @@
         }));
       }
 
-      // ----- Simple heuristic AI: pick the rotation/column whose hard drop
-      // scores best on heights, holes, bumpiness and cleared lines. -----
+      // ----- Simple, reliable heuristic AI (single-piece, no lookahead). -----
       function evaluate(g) {
         const heights = Array(COLS).fill(0);
         for (let x = 0; x < COLS; x++) {
@@ -2812,14 +2811,14 @@
       function aiPlan() {
         let best = null;
         let shape = cur.shape.map(r => r.slice());
-        for (let r = 0; r < 4; r++) {
-          const w = shape[0].length;
-          for (let x = -2; x < COLS; x++) {
+        let r = 0;
+        for (let rot = 0; rot < 4; rot++) {
+          for (let x = 0; x <= COLS - shape[0].length; x++) {
             const probe = { shape: shape, x: x, y: cur.y };
-            if (collide(probe, 0, 0)) continue;
+            if (collide(probe, 0, 0, shape)) continue;
             const g = droppedGrid(probe);
             const s = evaluate(g);
-            if (!best || s > best.score) best = { score: s, x: x, rots: r };
+            if (!best || s > best.score) best = { score: s, x: x, rots: rot };
           }
           shape = rotate(shape);
         }
@@ -2829,8 +2828,10 @@
       function aiStep() {
         const plan = aiPlan();
         if (!plan) return;
-        let r = plan.rots;
-        while (r-- > 0) {
+        // plan.rots is relative to the piece's current orientation (aiPlan
+        // enumerates from cur.shape), so apply it directly.
+        let delta = plan.rots;
+        while (delta-- > 0) {
           const before = cur.shape;
           tryRotate();
           if (cur.shape === before) return; // rotation blocked; fall through
@@ -3029,15 +3030,23 @@
         return before !== g.join(',');
       }
 
-      // ----- Simple heuristic AI: maximize empty cells, smoothness and monotonicity. -----
+      // ----- Stronger AI: 2-ply expectimax over moves + random spawns,
+      // with a snake-pattern corner weight matrix. -----
+      const W = [
+        [15, 14, 13, 12],
+        [8, 9, 10, 11],
+        [7, 6, 5, 4],
+        [0, 1, 2, 3]
+      ];
+
       function evalBoard(g) {
-        let empty = 0;
-        g.forEach(v => { if (!v) empty++; });
-        let smooth = 0, inc = 0, dec = 0;
+        let empty = 0, weighted = 0, smooth = 0, inc = 0, dec = 0;
         for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
           const v = g[r * SIZE + c];
-          if (c < SIZE - 1) { const d = Math.abs(v - g[r * SIZE + c + 1]); smooth -= d; }
-          if (r < SIZE - 1) { const d = Math.abs(v - g[(r + 1) * SIZE + c]); smooth -= d; }
+          if (!v) { empty++; continue; }
+          weighted += v * Math.pow(2, W[r][c]);
+          if (c < SIZE - 1) smooth -= Math.abs(v - g[r * SIZE + c + 1]);
+          if (r < SIZE - 1) smooth -= Math.abs(v - g[(r + 1) * SIZE + c]);
         }
         for (let i = 0; i < SIZE; i++) {
           for (let c = 0; c < SIZE - 1; c++) {
@@ -3049,7 +3058,31 @@
             if (a && b) (a <= b ? inc++ : dec++);
           }
         }
-        return empty * 260 + smooth * 7 + Math.max(inc, dec) * 14;
+        return empty * 320 + smooth * 9 + Math.max(inc, dec) * 30 + weighted * .35;
+      }
+
+      function expectimax(g, depth, playerTurn) {
+        if (depth === 0) return evalBoard(g);
+        if (playerTurn) {
+          let best = -Infinity;
+          for (const dir of ['up', 'down', 'left', 'right']) {
+            const g2 = g.slice();
+            if (!slide(dir, g2, false)) continue;
+            best = Math.max(best, expectimax(g2, depth - 1, false));
+          }
+          return best === -Infinity ? evalBoard(g) - 5000 : best;
+        }
+        const empties = [];
+        g.forEach((v, i) => { if (!v) empties.push(i); });
+        if (!empties.length) return evalBoard(g);
+        let sum = 0;
+        for (const i of empties) {
+          const g2 = g.slice(); g2[i] = 2;
+          sum += .9 * expectimax(g2, depth - 1, true);
+          const g4 = g.slice(); g4[i] = 4;
+          sum += .1 * expectimax(g4, depth - 1, true);
+        }
+        return sum / empties.length;
       }
 
       function bestDir() {
@@ -3057,7 +3090,7 @@
         for (const dir of ['up', 'down', 'left', 'right']) {
           const g = grid.slice();
           if (!slide(dir, g, false)) continue;
-          const s = evalBoard(g);
+          const s = expectimax(g, 2, false);
           if (!best || s > best.s) best = { dir: dir, s: s };
         }
         return best && best.dir;
@@ -3191,27 +3224,82 @@
         if (queue.length < 2) queue.push(d);
       }
 
-      // ----- Simple heuristic AI: flood-fill free space from each candidate
-      // head cell; prefer survival (enough room to keep moving), then food. -----
+      // ----- Stronger AI: BFS shortest path to food, but only if a virtual
+      // snake that eats it can still reach its tail (classic tail-chase
+      // strategy). Otherwise chase the tail / maximize free area. -----
+      function bfsPath(start, target, occ) {
+        const prev = new Map([[start.x + ',' + start.y, null]]);
+        const q = [start];
+        while (q.length) {
+          const c = q.shift();
+          if (c.x === target.x && c.y === target.y) {
+            const path = [];
+            let k = c.x + ',' + c.y;
+            while (k) { const [x, y] = k.split(',').map(Number); path.unshift({ x: x, y: y }); k = prev.get(k); }
+            return path;
+          }
+          for (const d of DIRS) {
+            const nx = c.x + d.x, ny = c.y + d.y, k = nx + ',' + ny;
+            if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS || prev.has(k) || occ.has(k)) continue;
+            prev.set(k, c.x + ',' + c.y);
+            q.push({ x: nx, y: ny });
+          }
+        }
+        return null;
+      }
+
+      function floodArea(from, occ) {
+        const seen = new Set([from.x + ',' + from.y]);
+        const q = [from]; let area = 0;
+        while (q.length) {
+          const c = q.pop(); area++;
+          for (const d of DIRS) {
+            const nx = c.x + d.x, ny = c.y + d.y, k = nx + ',' + ny;
+            if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS || seen.has(k) || occ.has(k)) continue;
+            seen.add(k); q.push({ x: nx, y: ny });
+          }
+        }
+        return area;
+      }
+
       function aiPick() {
-        const occ = new Set(snake.slice(0, snake.length - 1).map(s => s.x + ',' + s.y));
-        let bestD = null, bestS = -Infinity;
-        for (const d of DIRS) {
-          const h = { x: snake[0].x + d.x, y: snake[0].y + d.y };
-          if (h.x < 0 || h.x >= COLS || h.y < 0 || h.y >= ROWS || occ.has(h.x + ',' + h.y)) continue;
-          const blocked = new Set(occ); blocked.add(h.x + ',' + h.y);
-          const seen = new Set([h.x + ',' + h.y]);
-          const q = [h]; let area = 0;
-          while (q.length) {
-            const c = q.pop(); area++;
-            for (const nd of DIRS) {
-              const nx = c.x + nd.x, ny = c.y + nd.y, k = nx + ',' + ny;
-              if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS || seen.has(k) || blocked.has(k)) continue;
-              seen.add(k); q.push({ x: nx, y: ny });
+        const head = snake[0];
+        const bodyOcc = new Set(snake.map(s => s.x + ',' + s.y));
+        // Try the shortest path to the food; accept it only if the snake that
+        // follows it can still reach its own tail afterwards.
+        const path = bfsPath(head, food, new Set([...bodyOcc].slice(0, bodyOcc.size - 1)));
+        if (path && path.length > 1) {
+          const virt = snake.map(s => ({ x: s.x, y: s.y }));
+          let safe = true;
+          for (let i = 1; i < path.length; i++) {
+            virt.unshift({ x: path[i].x, y: path[i].y });
+            const eats = path[i].x === food.x && path[i].y === food.y;
+            if (!eats) virt.pop();
+            const vo = new Set(virt.slice(0, virt.length - (eats ? 0 : 1)).map(s => s.x + ',' + s.y));
+            if (i === path.length - 1) {
+              const tailReach = floodArea(virt[0], vo);
+              if (tailReach < virt.length) safe = false;
             }
           }
-          const s = (area < snake.length ? area * 200 - 30000 : 0)
-            - Math.abs(h.x - food.x) - Math.abs(h.y - food.y);
+          if (safe) {
+            dir = { x: path[1].x - head.x, y: path[1].y - head.y };
+            return;
+          }
+        }
+        // Fallback 1: follow the tail (always survivable).
+        const tailTarget = snake[snake.length - 1];
+        const tailPath = bfsPath(head, tailTarget, new Set([...bodyOcc].slice(0, bodyOcc.size - 1)));
+        if (tailPath && tailPath.length > 1) {
+          dir = { x: tailPath[1].x - head.x, y: tailPath[1].y - head.y };
+          return;
+        }
+        // Fallback 2: any direction with the largest reachable area.
+        let bestD = null, bestS = -Infinity;
+        for (const d of DIRS) {
+          const h = { x: head.x + d.x, y: head.y + d.y };
+          if (h.x < 0 || h.x >= COLS || h.y < 0 || h.y >= ROWS || bodyOcc.has(h.x + ',' + h.y)) continue;
+          const area = floodArea(h, new Set([...bodyOcc, h.x + ',' + h.y]));
+          const s = area * 100 - Math.abs(h.x - food.x) - Math.abs(h.y - food.y);
           if (s > bestS) { bestS = s; bestD = d; }
         }
         if (bestD) dir = bestD;
