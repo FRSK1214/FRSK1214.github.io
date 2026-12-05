@@ -713,13 +713,6 @@
       margin-bottom: .8rem;
     }
 
-    .demo-label {
-      color: var(--mint);
-      font-size: .67rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
     .demo-title {
       color: var(--ink);
       font: italic 1.05rem var(--serif);
@@ -728,6 +721,37 @@
     .demo-card audio {
       filter: invert(92%) hue-rotate(180deg) saturate(.35);
       width: 100%;
+    }
+
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .demo-list-label {
+      color: var(--mint);
+      font-size: .67rem;
+      letter-spacing: .14em;
+      margin: 0 0 .05rem;
+      text-transform: uppercase;
+    }
+
+    .demo-list .demo-card {
+      padding: 1rem 1.2rem 1.15rem;
+    }
+
+    .demo-list .demo-head {
+      gap: .6rem;
+      margin-bottom: .6rem;
+    }
+
+    .demo-meta {
+      color: var(--muted);
+      flex: none;
+      font-size: .72rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .04em;
     }
 
     .physpiano-features {
@@ -1629,12 +1653,40 @@
             <figure class="ui-frame">
               <img src="SynthUI.png" alt="PhysPiano synth UI" loading="lazy" width="962" height="632">
             </figure>
-            <div class="demo-card">
-              <div class="demo-head">
-                <span class="demo-label">Demo sound</span>
-                <span class="demo-title">VagueHope</span>
+            <div class="demo-list">
+              <p class="demo-list-label">Demo sounds</p>
+
+              <div class="demo-card">
+                <div class="demo-head">
+                  <span class="demo-title">VagueHope</span>
+                  <span class="demo-meta">4:38</span>
+                </div>
+                <audio controls preload="none" src="VagueHope.mp3"></audio>
               </div>
-              <audio controls preload="none" src="VagueHope.mp3"></audio>
+
+              <div class="demo-card">
+                <div class="demo-head">
+                  <span class="demo-title">Chopin — Ballade No. 1</span>
+                  <span class="demo-meta">8:43</span>
+                </div>
+                <audio controls preload="none" src="Chopin_ballade_1.mp3"></audio>
+              </div>
+
+              <div class="demo-card">
+                <div class="demo-head">
+                  <span class="demo-title">Chopin — Valse Op. 64 No. 1</span>
+                  <span class="demo-meta">1:50</span>
+                </div>
+                <audio controls preload="none" src="Chopin_valse64-1.mp3"></audio>
+              </div>
+
+              <div class="demo-card">
+                <div class="demo-head">
+                  <span class="demo-title">Haydn — Sonata in D, No. 37</span>
+                  <span class="demo-meta">3:31</span>
+                </div>
+                <audio controls preload="none" src="Haydn_psonata37_1_1.mp3"></audio>
+              </div>
             </div>
           </div>
         </div>
