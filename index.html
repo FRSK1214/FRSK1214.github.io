@@ -1393,6 +1393,108 @@
       }
     }
 
+    .jpeg-panel {
+      max-width: 900px;
+    }
+
+    .jpeg-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      display: grid;
+      gap: 1.2rem;
+      padding: clamp(1.2rem, 3vw, 2rem);
+    }
+
+    .jpeg-field {
+      display: grid;
+      gap: .45rem;
+    }
+
+    .jpeg-field label,
+    .jpeg-history-label {
+      color: var(--ink);
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .jpeg-field input,
+    .jpeg-field select {
+      background: var(--night);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--ink);
+      font: inherit;
+      min-width: 0;
+      padding: .75rem .85rem;
+      width: 100%;
+    }
+
+    .jpeg-field input:focus,
+    .jpeg-field select:focus {
+      border-color: var(--gold);
+      outline: 2px solid rgba(215, 189, 131, .25);
+      outline-offset: 1px;
+    }
+
+    .jpeg-hint,
+    .jpeg-status {
+      color: var(--muted);
+      font-size: .84rem;
+      margin: 0;
+    }
+
+    .jpeg-gps-toggle {
+      align-items: flex-start;
+      color: var(--ink);
+      display: flex;
+      gap: .7rem;
+      line-height: 1.5;
+    }
+
+    .jpeg-gps-toggle input {
+      accent-color: var(--gold);
+      flex: 0 0 auto;
+      height: 1rem;
+      margin: .2rem 0 0;
+      width: 1rem;
+    }
+
+    .jpeg-history-row,
+    .jpeg-actions {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+    }
+
+    .jpeg-history-row .jpeg-field {
+      flex: 1 1 240px;
+    }
+
+    .jpeg-secondary-button {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      padding: .65rem .85rem;
+    }
+
+    .jpeg-secondary-button:hover {
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .jpeg-status[data-state="error"] {
+      color: #e99b8f;
+    }
+
+    .jpeg-status[data-state="success"] {
+      color: var(--mint);
+    }
+
     .ai-panel {
       max-width: 1020px;
     }
@@ -1606,6 +1708,8 @@
           data-page="snake">Snake</button>
         <button class="tab" id="tab-ai" role="tab" aria-selected="false" aria-controls="panel-ai" tabindex="-1"
           data-page="ai">AI</button>
+        <button class="tab" id="tab-jpeg" role="tab" aria-selected="false" aria-controls="panel-jpeg" tabindex="-1"
+          data-page="jpeg">JPEG</button>
         <button class="tab" id="tab-mixer" role="tab" aria-selected="false" aria-controls="panel-mixer" tabindex="-1"
           data-page="mixer">Mixer</button>
       </nav>
@@ -1995,6 +2099,50 @@
       </div>
     </section>
 
+    <section class="tab-panel jpeg-panel" id="panel-jpeg" role="tabpanel" aria-labelledby="tab-jpeg" hidden>
+      <div class="tetris-heading reveal" data-reveal="left">
+        <div>
+          <p class="eyebrow">Private, in-browser editing</p>
+          <h1>JPEG <span>Location</span></h1>
+        </div>
+        <p>JPEGのメタデータに住所を追加し、必要なら元画像のGPS座標などの情報も削除できます。処理はこのブラウザー内で行います。</p>
+      </div>
+
+      <form id="jpeg-form" class="jpeg-card reveal" data-reveal="left">
+        <div class="jpeg-field">
+          <label for="jpeg-file">JPEG / JPG ファイル</label>
+          <input id="jpeg-file" name="image" type="file" accept=".jpg,.jpeg,image/jpeg" required>
+          <p class="jpeg-hint">元画像は変更せず、メタデータを書き込んだ新しいファイルを保存します。新しい住所はXMP/IPTCのLocation項目に記録します。</p>
+        </div>
+
+        <div class="jpeg-field">
+          <label for="jpeg-address">住所・場所</label>
+          <input id="jpeg-address" name="address" type="text" maxlength="120" placeholder="例：東京都千代田区千代田1-1" autocomplete="street-address" required>
+        </div>
+
+        <label class="jpeg-gps-toggle" for="jpeg-strip-gps">
+          <input id="jpeg-strip-gps" type="checkbox" checked>
+          <span>既存のメタデータを削除する（GPS座標を含む）<br><span class="jpeg-hint">オン：元のEXIF・XMP・IPTC情報を取り除いて住所だけを書き込みます。オフ：他の情報を残します。</span></span>
+        </label>
+
+        <div class="jpeg-history-row">
+          <div class="jpeg-field">
+            <label class="jpeg-history-label" for="jpeg-history">過去に入力した住所</label>
+            <select id="jpeg-history">
+              <option value="">履歴から選択…</option>
+            </select>
+          </div>
+          <button class="jpeg-secondary-button" id="jpeg-history-clear" type="button">履歴を消去</button>
+        </div>
+
+        <div class="jpeg-actions">
+          <button class="tetris-start" id="jpeg-submit" type="submit">メタデータを書き込んで保存</button>
+          <p class="jpeg-hint">住所の履歴はこのブラウザーのCookieに保存されます。</p>
+        </div>
+        <p class="jpeg-status" id="jpeg-status" role="status" aria-live="polite">JPEGを選び、住所を入力してください。</p>
+      </form>
+    </section>
+
     <section class="tab-panel mixer-panel" id="panel-mixer" role="tabpanel" aria-labelledby="tab-mixer" hidden>
       <div class="flex flex-col items-center">
         <div
@@ -2207,6 +2355,229 @@
     const tabIndicator = document.querySelector('.tab-indicator');
     const motionToggle = document.getElementById('motion-toggle');
     let motionEnabled = localStorage.getItem('site-motion') !== 'off';
+
+    // ===== JPEG location metadata =====
+    (() => {
+      const form = document.getElementById('jpeg-form');
+      const fileInput = document.getElementById('jpeg-file');
+      const addressInput = document.getElementById('jpeg-address');
+      const stripMetadataInput = document.getElementById('jpeg-strip-gps');
+      const historySelect = document.getElementById('jpeg-history');
+      const status = document.getElementById('jpeg-status');
+      const submitButton = document.getElementById('jpeg-submit');
+      if (!form) return;
+
+      const historyCookie = 'jpeg-address-history';
+      const iptcNamespace = 'http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/';
+      const rdfNamespace = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+      const xmpNamespace = 'adobe:ns:meta/';
+      const standardXmpHeader = 'http://ns.adobe.com/xap/1.0/\0';
+      const extendedXmpHeader = 'http://ns.adobe.com/xmp/extension/\0';
+      const exifHeader = 'Exif\0\0';
+
+      function getAddressHistory() {
+        const entry = document.cookie.split('; ').find(cookie => cookie.startsWith(`${historyCookie}=`));
+        if (!entry) return [];
+        try {
+          const history = JSON.parse(decodeURIComponent(entry.slice(historyCookie.length + 1)));
+          return Array.isArray(history) ? history.filter(value => typeof value === 'string') : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveAddressHistory(address) {
+        const history = [address, ...getAddressHistory().filter(item => item !== address)];
+        let value;
+        do {
+          value = encodeURIComponent(JSON.stringify(history));
+          if (value.length <= 3000) break;
+          history.pop();
+        } while (history.length);
+        const secure = location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = `${historyCookie}=${value}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
+        renderAddressHistory();
+      }
+
+      function renderAddressHistory() {
+        const selected = historySelect.value;
+        const history = getAddressHistory();
+        historySelect.replaceChildren(new Option('履歴から選択…', ''));
+        history.forEach(address => historySelect.add(new Option(address, address)));
+        historySelect.value = history.includes(selected) ? selected : '';
+      }
+
+      function setStatus(message, state = '') {
+        status.textContent = message;
+        status.dataset.state = state;
+      }
+
+      function startsWithBytes(bytes, offset, text) {
+        for (let i = 0; i < text.length; i++) {
+          if (bytes[offset + i] !== text.charCodeAt(i)) return false;
+        }
+        return true;
+      }
+
+      function createXmpPacket(previousPacket, address) {
+        const parser = new DOMParser();
+        let xml;
+        if (previousPacket) {
+          const opening = previousPacket.indexOf('?>');
+          const closing = previousPacket.lastIndexOf('<?xpacket');
+          const xmlText = previousPacket.slice(opening >= 0 ? opening + 2 : 0, closing > opening ? closing : undefined);
+          xml = parser.parseFromString(xmlText, 'application/xml');
+          if (xml.getElementsByTagName('parsererror').length) xml = null;
+        }
+
+        if (!xml || !xml.getElementsByTagNameNS(rdfNamespace, 'RDF').length) {
+          xml = parser.parseFromString(
+            '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about=""/></rdf:RDF></x:xmpmeta>',
+            'application/xml'
+          );
+        }
+
+        const descriptions = [...xml.getElementsByTagNameNS(rdfNamespace, 'Description')];
+        const description = descriptions[0];
+        if (!description) throw new Error('Could not prepare the XMP metadata.');
+        descriptions.forEach(item => {
+          [...item.children].forEach(property => {
+            if (property.namespaceURI === iptcNamespace && property.localName === 'Location') property.remove();
+          });
+          [...item.attributes].forEach(attribute => {
+            if (attribute.namespaceURI === iptcNamespace && attribute.localName === 'Location') item.removeAttributeNode(attribute);
+          });
+        });
+        const location = xml.createElementNS(iptcNamespace, 'Iptc4xmpCore:Location');
+        location.textContent = address;
+        description.appendChild(location);
+        return `<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>${new XMLSerializer().serializeToString(xml)}<?xpacket end="w"?>`;
+      }
+
+      async function addLocationMetadata(file, address, stripExistingMetadata) {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) {
+          throw new Error('ファイルの内容がJPEG画像ではありません。');
+        }
+
+        const keptSegments = [bytes.subarray(0, 2)];
+        let previousXmp = '';
+        const iptcResourceSegments = [];
+        let offset = 2;
+        let foundScan = false;
+        while (offset < bytes.length) {
+          const markerStart = offset;
+          if (bytes[offset++] !== 0xff) throw new Error('JPEGのメタデータを読み取れませんでした。');
+          while (offset < bytes.length && bytes[offset] === 0xff) offset++;
+          if (offset >= bytes.length) throw new Error('JPEGのメタデータが途中で終わっています。');
+          const marker = bytes[offset++];
+
+          if (marker === 0xda) {
+            if (offset + 2 > bytes.length) throw new Error('JPEGの画像データが不完全です。');
+            const segmentLength = (bytes[offset] << 8) | bytes[offset + 1];
+            if (segmentLength < 2 || offset + segmentLength > bytes.length) throw new Error('JPEGの画像データが不完全です。');
+            keptSegments.push(bytes.subarray(markerStart));
+            foundScan = true;
+            break;
+          }
+
+          if (marker === 0xd9) {
+            keptSegments.push(bytes.subarray(markerStart, offset));
+            break;
+          }
+          if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+            keptSegments.push(bytes.subarray(markerStart, offset));
+            continue;
+          }
+          if (offset + 2 > bytes.length) throw new Error('JPEGのメタデータが途中で終わっています。');
+          const segmentLength = (bytes[offset] << 8) | bytes[offset + 1];
+          const segmentEnd = offset + segmentLength;
+          if (segmentLength < 2 || segmentEnd > bytes.length) throw new Error('JPEGのメタデータが不正です。');
+          const payload = offset + 2;
+          const isExif = marker === 0xe1 && startsWithBytes(bytes, payload, exifHeader);
+          const isStandardXmp = marker === 0xe1 && startsWithBytes(bytes, payload, standardXmpHeader);
+          const isExtendedXmp = marker === 0xe1 && startsWithBytes(bytes, payload, extendedXmpHeader);
+          const isPhotoshopResources = marker === 0xed && startsWithBytes(bytes, payload, 'Photoshop 3.0\0');
+          const shouldRemove = stripExistingMetadata && (isExif || isStandardXmp || isExtendedXmp || isPhotoshopResources);
+
+          if (isStandardXmp && !stripExistingMetadata && !previousXmp) {
+            const xmpStart = payload + standardXmpHeader.length;
+            previousXmp = new TextDecoder().decode(bytes.subarray(xmpStart, segmentEnd));
+          }
+          if (!shouldRemove && marker === 0xed && !stripExistingMetadata) {
+            iptcResourceSegments.push(bytes.subarray(markerStart, segmentEnd));
+          } else if (!shouldRemove && !isStandardXmp && !isExtendedXmp) {
+            keptSegments.push(bytes.subarray(markerStart, segmentEnd));
+          }
+          offset = segmentEnd;
+        }
+        if (!foundScan) throw new Error('JPEGの画像データを見つけられませんでした。');
+
+        const packet = new TextEncoder().encode(createXmpPacket(stripExistingMetadata ? '' : previousXmp, address));
+        const xmpPayloadHeader = new TextEncoder().encode(standardXmpHeader);
+        const segmentLength = xmpPayloadHeader.length + packet.length + 2;
+        if (segmentLength > 65535) throw new Error('住所が長すぎます。短くしてからもう一度お試しください。');
+        const xmpSegment = new Uint8Array(4 + segmentLength);
+        xmpSegment.set([0xff, 0xe1, segmentLength >> 8, segmentLength & 0xff]);
+        xmpSegment.set(xmpPayloadHeader, 4);
+        xmpSegment.set(packet, 4 + xmpPayloadHeader.length);
+        keptSegments.splice(1, 0, xmpSegment, ...iptcResourceSegments);
+        if (!stripExistingMetadata && previousXmp && /HasExtendedXMP/i.test(previousXmp)) {
+          const extendedSegments = [];
+          for (let index = 1; index < keptSegments.length; index++) {
+            const segment = keptSegments[index];
+            if (segment[0] === 0xff && segment[1] === 0xe1 && startsWithBytes(segment, 4, extendedXmpHeader)) {
+              extendedSegments.push(segment);
+              keptSegments.splice(index, 1);
+              index--;
+            }
+          }
+          keptSegments.splice(2, 0, ...extendedSegments);
+        }
+        return new Blob(keptSegments, { type: 'image/jpeg' });
+      }
+
+      historySelect.addEventListener('change', () => {
+        if (historySelect.value) addressInput.value = historySelect.value;
+      });
+      document.getElementById('jpeg-history-clear').addEventListener('click', () => {
+        document.cookie = `${historyCookie}=; Max-Age=0; Path=/; SameSite=Lax`;
+        renderAddressHistory();
+        setStatus('住所の履歴を消去しました。');
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const file = fileInput.files[0];
+        const address = addressInput.value.trim();
+        if (!file || !address) return;
+        if (!/\.jpe?g$/i.test(file.name)) {
+          setStatus('JPGまたはJPEGファイルを選択してください。', 'error');
+          return;
+        }
+
+        submitButton.disabled = true;
+        setStatus('画像を処理しています…');
+        try {
+          const output = await addLocationMetadata(file, address, stripMetadataInput.checked);
+          const objectUrl = URL.createObjectURL(output);
+          const link = document.createElement('a');
+          link.href = objectUrl;
+          link.download = file.name.replace(/\.jpe?g$/i, '-location$&');
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+          saveAddressHistory(address);
+          setStatus(stripMetadataInput.checked
+            ? '住所を書き込み、既存のEXIF・XMP・IPTCメタデータ（GPS座標を含む）を削除して保存しました。'
+            : '住所を書き込み、他のメタデータを保って保存しました。', 'success');
+        } catch (error) {
+          setStatus(error.message || '画像の処理に失敗しました。', 'error');
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+      renderAddressHistory();
+    })();
+    // ===== /JPEG location metadata =====
 
     // ===== Mixer =====
     const translations = {
