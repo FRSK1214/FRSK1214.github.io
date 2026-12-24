@@ -1710,6 +1710,8 @@
           data-page="ai">AI</button>
         <button class="tab" id="tab-jpeg" role="tab" aria-selected="false" aria-controls="panel-jpeg" tabindex="-1"
           data-page="jpeg">JPEG</button>
+        <button class="tab" id="tab-network" role="tab" aria-selected="false" aria-controls="panel-network" tabindex="-1"
+          data-page="network">Network</button>
         <button class="tab" id="tab-mixer" role="tab" aria-selected="false" aria-controls="panel-mixer" tabindex="-1"
           data-page="mixer">Mixer</button>
       </nav>
@@ -2141,6 +2143,48 @@
         </div>
         <p class="jpeg-status" id="jpeg-status" role="status" aria-live="polite">JPEGを選び、住所を入力してください。</p>
       </form>
+    </section>
+
+    <section class="tab-panel network-panel" id="panel-network" role="tabpanel" aria-labelledby="tab-network" hidden>
+      <div class="tetris-heading reveal" data-reveal="left">
+        <div>
+          <p class="eyebrow">Connection check</p>
+          <h1>Network <span>Speed</span></h1>
+        </div>
+        <p>回線速度を計測します。結果は Mbps と MB/s（1 MB = 1,000,000 bytes）の両方で表示します。</p>
+      </div>
+
+      <div class="jpeg-card reveal" data-reveal="left">
+        <div class="jpeg-field">
+          <p class="jpeg-history-label">ブラウザーの接続情報（参考）</p>
+          <p class="jpeg-hint" id="network-connection-info">取得中…</p>
+        </div>
+
+        <div class="jpeg-field">
+          <label for="network-download-url">ダウンロード計測URL（CORS対応が必要）</label>
+          <input id="network-download-url" type="url" value="https://speed.cloudflare.com/__down?bytes=10485760" placeholder="https://speed.cloudflare.com/__down?bytes=10485760">
+          <p class="jpeg-hint">指定したファイルをダウンロードして速度を計測します。既定はCloudflareの計測用エンドポイント（10 MB）です。</p>
+        </div>
+
+        <div class="jpeg-field">
+          <label for="network-upload-url">アップロード計測URL（CORS対応が必要）</label>
+          <input id="network-upload-url" type="url" value="https://speed.cloudflare.com/__up" placeholder="https://speed.cloudflare.com/__up">
+          <p class="jpeg-hint">1 MBのデータをPOSTして速度を計測します。既定はCloudflareの計測用エンドポイントです。</p>
+        </div>
+
+        <div class="jpeg-actions">
+          <button class="tetris-start" id="network-download-btn" type="button">ダウンロード計測</button>
+          <button class="tetris-start" id="network-upload-btn" type="button">アップロード計測</button>
+          <button class="jpeg-secondary-button" id="network-both-btn" type="button">両方計測</button>
+        </div>
+
+        <div class="jpeg-field" aria-live="polite">
+          <p class="jpeg-history-label">結果</p>
+          <p class="jpeg-status" id="network-download-result">ダウンロード: 未計測</p>
+          <p class="jpeg-status" id="network-upload-result">アップロード: 未計測</p>
+          <p class="jpeg-status" id="network-status">ボタンを押すと計測を開始します。URL先がCORSを許可していない場合は計測できません。</p>
+        </div>
+      </div>
     </section>
 
     <section class="tab-panel mixer-panel" id="panel-mixer" role="tabpanel" aria-labelledby="tab-mixer" hidden>
@@ -2578,6 +2622,158 @@
       renderAddressHistory();
     })();
     // ===== /JPEG location metadata =====
+
+    // ===== Network speed measurement =====
+    (() => {
+      const downloadBtn = document.getElementById('network-download-btn');
+      const uploadBtn = document.getElementById('network-upload-btn');
+      const bothBtn = document.getElementById('network-both-btn');
+      const downloadUrlInput = document.getElementById('network-download-url');
+      const uploadUrlInput = document.getElementById('network-upload-url');
+      const status = document.getElementById('network-status');
+      const downloadResult = document.getElementById('network-download-result');
+      const uploadResult = document.getElementById('network-upload-result');
+      const connectionInfo = document.getElementById('network-connection-info');
+      if (!downloadBtn || !uploadBtn || !bothBtn || !downloadUrlInput || !uploadUrlInput || !status || !downloadResult || !uploadResult || !connectionInfo) return;
+
+      function formatSpeed(bytes, seconds) {
+        const bytesPerSecond = bytes / seconds;
+        const mbps = bytesPerSecond * 8 / 1000000;
+        const mbPerSecond = bytesPerSecond / 1000000;
+        return `${mbps.toFixed(2)} Mbps / ${mbPerSecond.toFixed(2)} MB/s`;
+      }
+
+      function setStatus(message, state = '') {
+        status.textContent = message;
+        status.dataset.state = state;
+      }
+
+      function setBusy(busy) {
+        downloadBtn.disabled = busy;
+        uploadBtn.disabled = busy;
+        bothBtn.disabled = busy;
+      }
+
+      function updateConnectionInfo() {
+        const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const onlineText = navigator.onLine ? 'オンライン' : 'オフライン';
+        if (!connection) {
+          connectionInfo.textContent = `${onlineText}。ブラウザーの詳細な回線情報APIは利用できません。`;
+          return;
+        }
+        const parts = [onlineText];
+        if (connection.effectiveType) parts.push(`種別: ${connection.effectiveType}`);
+        if (typeof connection.downlink === 'number') {
+          const downlinkMbps = connection.downlink;
+          const downlinkMBps = downlinkMbps / 8;
+          parts.push(`推定下り: ${downlinkMbps.toFixed(2)} Mbps / ${downlinkMBps.toFixed(2)} MB/s`);
+        }
+        if (typeof connection.rtt === 'number') parts.push(`RTT: ${connection.rtt} ms`);
+        if (connection.saveData) parts.push('データ節約: ON');
+        connectionInfo.textContent = `${parts.join(' / ')}（ブラウザー報告値のため実測値とは異なる場合があります）`;
+      }
+
+      async function measureDownload() {
+        const url = downloadUrlInput.value.trim();
+        if (!url) {
+          setStatus('ダウンロード計測URLを入力してください。', 'error');
+          return null;
+        }
+        downloadResult.textContent = 'ダウンロード: 計測中…';
+        downloadResult.dataset.state = '';
+        setStatus('ダウンロード速度を計測中…');
+        const startedAt = performance.now();
+        try {
+          const response = await fetch(url, { cache: 'no-store', mode: 'cors' });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const blob = await response.blob();
+          const seconds = Math.max((performance.now() - startedAt) / 1000, 0.001);
+          if (!blob.size) throw new Error('データを受信できませんでした。');
+          const result = formatSpeed(blob.size, seconds);
+          downloadResult.textContent = `ダウンロード: ${result}（${(blob.size / 1000000).toFixed(2)} MB / ${seconds.toFixed(2)} 秒）`;
+          downloadResult.dataset.state = 'success';
+          setStatus('ダウンロード計測が完了しました。', 'success');
+          return result;
+        } catch (error) {
+          const message = error && error.message ? error.message : '計測に失敗しました。';
+          downloadResult.textContent = `ダウンロード: 失敗（${message}）`;
+          downloadResult.dataset.state = 'error';
+          setStatus('ダウンロード計測に失敗しました。URLがCORS対応か確認してください。', 'error');
+          return null;
+        }
+      }
+
+      async function measureUpload() {
+        const url = uploadUrlInput.value.trim();
+        if (!url) {
+          setStatus('アップロード計測URLを入力してください。', 'error');
+          return null;
+        }
+        const payloadBytes = 1024 * 1024;
+        const payload = new Uint8Array(payloadBytes);
+        for (let i = 0; i < payload.length; i += 65536) {
+          crypto.getRandomValues(payload.subarray(i, Math.min(i + 65536, payload.length)));
+        }
+        const body = new Blob([payload], { type: 'application/octet-stream' });
+
+        uploadResult.textContent = 'アップロード: 計測中…';
+        uploadResult.dataset.state = '';
+        setStatus('アップロード速度を計測中…');
+        const startedAt = performance.now();
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            body,
+            cache: 'no-store',
+            mode: 'cors'
+          });
+          // Some endpoints return non-2xx for probe payloads; still use timing only when the request completed.
+          const seconds = Math.max((performance.now() - startedAt) / 1000, 0.001);
+          const result = formatSpeed(payloadBytes, seconds);
+          const statusNote = response.ok ? '' : ` / HTTP ${response.status}`;
+          uploadResult.textContent = `アップロード: ${result}（${(payloadBytes / 1000000).toFixed(2)} MB / ${seconds.toFixed(2)} 秒${statusNote}）`;
+          uploadResult.dataset.state = response.ok ? 'success' : 'error';
+          setStatus(response.ok
+            ? 'アップロード計測が完了しました。'
+            : `アップロード要求は完了しましたが、サーバー応答は HTTP ${response.status} でした。`, response.ok ? 'success' : 'error');
+          return result;
+        } catch (error) {
+          const message = error && error.message ? error.message : '計測に失敗しました。';
+          uploadResult.textContent = `アップロード: 失敗（${message}）`;
+          uploadResult.dataset.state = 'error';
+          setStatus('アップロード計測に失敗しました。URLがCORS対応か確認してください。', 'error');
+          return null;
+        }
+      }
+
+      downloadBtn.addEventListener('click', async () => {
+        setBusy(true);
+        try { await measureDownload(); } finally { setBusy(false); updateConnectionInfo(); }
+      });
+      uploadBtn.addEventListener('click', async () => {
+        setBusy(true);
+        try { await measureUpload(); } finally { setBusy(false); updateConnectionInfo(); }
+      });
+      bothBtn.addEventListener('click', async () => {
+        setBusy(true);
+        try {
+          await measureDownload();
+          await measureUpload();
+        } finally {
+          setBusy(false);
+          updateConnectionInfo();
+        }
+      });
+
+      updateConnectionInfo();
+      window.addEventListener('online', updateConnectionInfo);
+      window.addEventListener('offline', updateConnectionInfo);
+      const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (connection && typeof connection.addEventListener === 'function') {
+        connection.addEventListener('change', updateConnectionInfo);
+      }
+    })();
+    // ===== /Network speed measurement =====
 
     // ===== Mixer =====
     const translations = {
