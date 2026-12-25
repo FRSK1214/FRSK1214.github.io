@@ -1710,8 +1710,8 @@
           data-page="ai">AI</button>
         <button class="tab" id="tab-jpeg" role="tab" aria-selected="false" aria-controls="panel-jpeg" tabindex="-1"
           data-page="jpeg">JPEG</button>
-        <button class="tab" id="tab-network" role="tab" aria-selected="false" aria-controls="panel-network" tabindex="-1"
-          data-page="network">Network</button>
+        <button class="tab" id="tab-network" role="tab" aria-selected="false" aria-controls="panel-network"
+          tabindex="-1" data-page="network">Network</button>
         <button class="tab" id="tab-mixer" role="tab" aria-selected="false" aria-controls="panel-mixer" tabindex="-1"
           data-page="mixer">Mixer</button>
       </nav>
@@ -1800,7 +1800,8 @@
       </div>
     </section>
 
-    <section class="tab-panel hyperion-panel" id="panel-physpiano" role="tabpanel" aria-labelledby="tab-physpiano" hidden>
+    <section class="tab-panel hyperion-panel" id="panel-physpiano" role="tabpanel" aria-labelledby="tab-physpiano"
+      hidden>
       <div class="hyperion-heading reveal" data-reveal="left">
         <div>
           <p class="eyebrow">A physically modeled piano</p>
@@ -1814,7 +1815,8 @@
         <div class="reveal" data-reveal="left">
           <div class="physpiano-media">
             <figure class="ui-frame">
-              <img src="physPianoStandaloneUI.png" alt="PhysPiano standalone synthesizer UI" loading="lazy" width="1122" height="632">
+              <img src="physPianoStandaloneUI.png" alt="PhysPiano standalone synthesizer UI" loading="lazy" width="1122"
+                height="632">
             </figure>
             <div class="demo-list">
               <p class="demo-list-label">Demo sounds</p>
@@ -1857,7 +1859,7 @@
         <aside class="download-card reveal" data-reveal="right">
           <div>
             <span class="release-label">Latest release</span>
-            <h2>Version 0.5</h2>
+            <h2>Version 0.6</h2>
             <p class="release-meta">PhysPiano for Windows</p>
           </div>
           <div>
@@ -1901,7 +1903,8 @@
             <img src="dipBenchResult.png" alt="DIP-Bench results measured for PhysPiano across all 88 keys"
               loading="lazy" width="1282" height="752">
             <figcaption>All 88 keys and velocity layers measured with <a
-                href="https://www.frieve.com/software/dip-bench" target="_blank" rel="noopener noreferrer">DIP-Bench</a>.</figcaption>
+                href="https://www.frieve.com/software/dip-bench" target="_blank"
+                rel="noopener noreferrer">DIP-Bench</a>.</figcaption>
           </figure>
         </div>
       </div>
@@ -2019,7 +2022,8 @@
           <p class="eyebrow">A classic snake</p>
           <h1>Sna<span>ke</span></h1>
         </div>
-        <p>Eat, grow, and don't bite yourself. Arrows or swipe to steer, space to pause. Flip on <em>AI mode</em> to watch it play.</p>
+        <p>Eat, grow, and don't bite yourself. Arrows or swipe to steer, space to pause. Flip on <em>AI mode</em> to
+          watch it play.</p>
       </div>
 
       <div class="tetris-stage reveal" data-reveal="left">
@@ -2096,7 +2100,8 @@
             <img id="img-out" alt="Generated image" hidden>
             <div id="img-placeholder" class="ai-image-placeholder">Your image will appear here</div>
           </div>
-          <a id="img-link" class="text-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open full size ↗</a>
+          <a id="img-link" class="text-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open full size
+            ↗</a>
         </div>
       </div>
     </section>
@@ -2119,12 +2124,14 @@
 
         <div class="jpeg-field">
           <label for="jpeg-address">住所・場所</label>
-          <input id="jpeg-address" name="address" type="text" maxlength="120" placeholder="例：東京都千代田区千代田1-1" autocomplete="street-address" required>
+          <input id="jpeg-address" name="address" type="text" maxlength="120" placeholder="例：東京都千代田区千代田1-1"
+            autocomplete="street-address" required>
         </div>
 
         <label class="jpeg-gps-toggle" for="jpeg-strip-gps">
           <input id="jpeg-strip-gps" type="checkbox" checked>
-          <span>既存のメタデータを削除する（GPS座標を含む）<br><span class="jpeg-hint">オン：元のEXIF・XMP・IPTC情報を取り除いて住所だけを書き込みます。オフ：他の情報を残します。</span></span>
+          <span>既存のメタデータを削除する（GPS座標を含む）<br><span
+              class="jpeg-hint">オン：元のEXIF・XMP・IPTC情報を取り除いて住所だけを書き込みます。オフ：他の情報を残します。</span></span>
         </label>
 
         <div class="jpeg-history-row">
@@ -2162,13 +2169,15 @@
 
         <div class="jpeg-field">
           <label for="network-download-url">ダウンロード計測URL（CORS対応が必要）</label>
-          <input id="network-download-url" type="url" value="https://speed.cloudflare.com/__down?bytes=10485760" placeholder="https://speed.cloudflare.com/__down?bytes=10485760">
+          <input id="network-download-url" type="url" value="https://speed.cloudflare.com/__down?bytes=10485760"
+            placeholder="https://speed.cloudflare.com/__down?bytes=10485760">
           <p class="jpeg-hint">指定したファイルをダウンロードして速度を計測します。既定はCloudflareの計測用エンドポイント（10 MB）です。</p>
         </div>
 
         <div class="jpeg-field">
           <label for="network-upload-url">アップロード計測URL（CORS対応が必要）</label>
-          <input id="network-upload-url" type="url" value="https://speed.cloudflare.com/__up" placeholder="https://speed.cloudflare.com/__up">
+          <input id="network-upload-url" type="url" value="https://speed.cloudflare.com/__up"
+            placeholder="https://speed.cloudflare.com/__up">
           <p class="jpeg-hint">1 MBのデータをPOSTして速度を計測します。既定はCloudflareの計測用エンドポイントです。</p>
         </div>
 
