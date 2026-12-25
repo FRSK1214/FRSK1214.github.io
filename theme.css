@@ -1191,6 +1191,52 @@ textarea:focus-visible {
   }
 }
 
+@media (orientation: landscape) and (max-height: 600px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .site-header {
+    padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+    z-index: 20;
+  }
+
+  .tabs {
+    bottom: auto;
+    left: 16px;
+    max-width: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    position: fixed;
+    right: 16px;
+    scrollbar-width: none;
+    top: calc(60px + env(safe-area-inset-top));
+    touch-action: pan-x;
+    width: auto;
+    z-index: 20;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-indicator {
+    transition-duration: .15s;
+  }
+
+  main {
+    padding-top: 52px;
+  }
+
+  .tab-panel {
+    padding-top: 16px;
+  }
+
+  .site-footer {
+    padding-bottom: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

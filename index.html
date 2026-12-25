@@ -3194,13 +3194,16 @@
       if (!activeTab) return;
       tabIndicator.style.width = `${activeTab.offsetWidth}px`;
       tabIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
-      // keep the active tab visible when the tab strip scrolls (small screens)
       const strip = tabIndicator.parentElement;
       if (strip.scrollWidth > strip.clientWidth) {
-        strip.scrollTo({
-          left: activeTab.offsetLeft - (strip.clientWidth - activeTab.offsetWidth) / 2,
-          behavior: 'smooth'
-        });
+        const stripBounds = strip.getBoundingClientRect();
+        const tabBounds = activeTab.getBoundingClientRect();
+        const edgePadding = 8;
+        if (tabBounds.left < stripBounds.left + edgePadding) {
+          strip.scrollLeft -= stripBounds.left + edgePadding - tabBounds.left;
+        } else if (tabBounds.right > stripBounds.right - edgePadding) {
+          strip.scrollLeft += tabBounds.right - (stripBounds.right - edgePadding);
+        }
       }
     }
 
