@@ -138,6 +138,14 @@ textarea:focus-visible {
   padding: 1rem 1.25rem;
 }
 
+@media (min-width: 761px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+}
+
 .wordmark {
   color: var(--native-ink);
   font: 600 1rem/1.2 var(--native-font);
@@ -996,6 +1004,7 @@ textarea:focus-visible {
   }
 
   .tabs {
+    --native-tab-nav-height: 64px;
     bottom: calc(20px + env(safe-area-inset-bottom));
     display: flex;
     flex: none;
@@ -1234,6 +1243,47 @@ textarea:focus-visible {
 
   .site-footer {
     padding-bottom: 1rem;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 761px) and (max-width: 900px) {
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .tabs {
+    --native-tab-nav-height: 52px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    display: flex;
+    flex: none;
+    justify-content: flex-start;
+    left: 16px;
+    max-width: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    position: fixed;
+    right: 16px;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    width: auto;
+    z-index: 30;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-footer {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
+@supports (height: 100dvh) {
+  @media (orientation: portrait) and (max-width: 900px) {
+    .tabs {
+      bottom: auto;
+      top: calc(100dvh - var(--native-tab-nav-height) - 20px - env(safe-area-inset-bottom));
+    }
   }
 }
 
